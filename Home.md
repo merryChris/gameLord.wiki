@@ -9,7 +9,6 @@ Welcome to the Game Lord Wiki!
     + [Hangman Routes](#hangman-routes)
 
 ## APIs
-=======================================================================
 
 ### Response Code Explanation
 | Code    | Overview      |
