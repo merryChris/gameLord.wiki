@@ -6,6 +6,7 @@ Welcome to the Game Lord Wiki!
 * [Design](#design)
     + [Overview](#overview)
     + [Detail](#detail)
+    + [Token](#token)
 * [APIs](#apis)
     + [Response Code Explanation](#response-code-explanation)
     + [User Routes](#user-routes)
@@ -31,18 +32,26 @@ Welcome to the Game Lord Wiki!
     + Every time you `/validate` your selected letter, you will get the `current_word`. And you will be told whether it's over.
     + During the game, you can `reset` anytime. Once you `leave_game`, your `game_status` will be saved automatically.
 
+### Token
+| Type              | Generation    |
+|:----------------- |:------------- |
+| login_token_key   | Sha1Hash("[user.Salt][user.Id][CurrentDevice]")          |
+| login_token_value | Sha1Hash("[user.Salt][time.Now")                         |
+| game_token_key    | Sha1Hash("[user.Salt][user.Id][game.Id][CurrentDevice]") |
+| game_token_value  | Sha1Hash("[user.Salt][time.Now")                         |
+
 ## APIs
 
 ### Response Code Explanation
 | Code    | Overview      |
-|:-------:|:-------------:|
+|:-------:|:------------- |
 | 10[1-9] | Common Error  |
 | 11[1-9] | User Error    |
 | 12[1-9] | Game Error    |
 | 13[1-9] | Hangman Error |
 
 | Code    | MessageType               | Detail                    |
-|:-------:|:-------------------------:|:-------------------------:|
+|:-------:|:------------------------- |:------------------------- |
 | 101     | err_internal              | Internal Error            |
 | 102     | err_missing_data          | Missing API Data          |
 | 103     | err_invalid_data          | Invalid API Data          |
@@ -58,7 +67,7 @@ Welcome to the Game Lord Wiki!
 
 ### User Routes
 | Name      | Method | Pattern        | Notes              |
-|:--------- |:------:|:-------------- |:------------------:|
+|:--------- |:------:|:-------------- |:------------------ |
 | Signup    | POST   | /v1/signup     | get  `login_token` |
 | Login     | POST   | /v1/login      | get  `login_token` |
 | Logout    | POST   | /v1/logout     | lose `login_token` |
