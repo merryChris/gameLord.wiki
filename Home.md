@@ -3,10 +3,33 @@ Welcome to the Game Lord Wiki!
  
 # Menu
 
+* [Design](#design)
+    + [Overview](#overview)
+    + [Detail](#detail)
 * [APIs](#apis)
     + [Response Code Explanation](#response-code-explanation)
     + [User Routes](#user-routes)
     + [Hangman Routes](#hangman-routes)
+
+## Design
+
+### Overview
+![overview](https://github.com/merryChris/gameLord/blob/master/docs/overview.png)
+
+* Nginx `proxy_pass` should be configured according to `user_id`.
+* `GameLord` service should deployed to several pods, and the containers in a pod run the instance.
+* `Redis` holds hashed users' tokens.
+
+### Detail
+![detail](https://github.com/merryChris/gameLord/blob/master/docs/detail.png)
+
+* Users get `login_token` by `/sign_up` or `/login`. When it expires or `/logout` by yourself, you need `/login` again.
+* Users get `game_token` by `/load_game`. When it expires or `/leave_game` by yourself, you need `/load_game` again.
+* Take `Hangman` as an example:
+    + If you start to play `hangman` for the first time, you should `/list_category` and `/pick_word` for initialization.
+    + If you have played `hangman` before, you should `load_status` to continue.
+    + Every time you `/validate` your selected letter, you will get the `current_word`. And you will be told whether it's over.
+    + During the game, you can `reset` anytime. Once you `leave_game`, your `game_status` will be saved automatically.
 
 ## APIs
 
